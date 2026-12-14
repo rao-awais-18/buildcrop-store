@@ -1,8 +1,8 @@
-﻿import "dotenv/config";
+import "dotenv/config";
 import connectDB from "../config/db.js";
-import { User } from "../models/User.model.js";
-import { Category } from "../models/Category.model.js";
-import { Product } from "../models/Product.model.js";
+import { User } from "../models/user.model.js";
+import { Category } from "../models/category.model.js";
+import { Product } from "../models/product.model.js";
 import { Coupon } from "../models/Coupon.model.js";
 
 // =========================================================================

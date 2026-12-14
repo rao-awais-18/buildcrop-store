@@ -1,6 +1,6 @@
-﻿import { Order } from "../models/Order.model.js";
-import { Product } from "../models/Product.model.js";
-import { Cart } from "../models/Cart.model.js";
+import { Order } from "../models/order.model.js";
+import { Product } from "../models/product.model.js";
+import { Cart } from "../models/cart.model.js";
 import { Coupon } from "../models/Coupon.model.js";
 import { calculateCouponDiscount } from "./coupon.controller.js";
 import { ApiError } from "../utils/ApiError.js";
