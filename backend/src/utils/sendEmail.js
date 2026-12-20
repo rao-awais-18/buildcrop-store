@@ -1,30 +1,44 @@
-﻿import nodemailer from "nodemailer";
+const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
 
-export const sendEmail = async ({ to, subject, html }) => {
-  const plainText = html.replace(/<[^>]*>?/gm, " ").replace(/\s+/g, " ").trim();
+export const sendEmail = async ({ to, subject, html, text }) => {
+  const apiKey = process.env.BREVO_API_KEY;
+  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+  const senderName = process.env.BREVO_SENDER_NAME || "Hafiz-BuildCrop";
+
   console.log(`\n📧 [EMAIL DISPATCH] To: ${to} | Subject: ${subject}`);
-  console.log(`🔑 ${plainText}\n`);
 
-  if (!process.env.SMTP_EMAIL || !process.env.SMTP_APP_PASSWORD) {
-    return;
+  if (!apiKey || !senderEmail) {
+    console.warn("[EMAIL FALLBACK] BREVO_API_KEY or BREVO_SENDER_EMAIL missing in env.");
+    if (text) console.log(text);
+    return { skipped: true };
   }
 
-  const cleanPass = process.env.SMTP_APP_PASSWORD.replace(/[^a-zA-Z0-9]/g, "");
+  const recipients = (Array.isArray(to) ? to : [to]).map((email) => ({ email }));
 
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.SMTP_EMAIL.trim(),
-      pass: cleanPass,
+  const response = await fetch(BREVO_API_URL, {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      "api-key": apiKey,
     },
+    body: JSON.stringify({
+      sender: { name: senderName, email: senderEmail },
+      to: recipients,
+      subject,
+      htmlContent: html || `<p>${text || ""}</p>`,
+      ...(text ? { textContent: text } : {}),
+    }),
   });
 
-  await transporter.sendMail({
-    from: `"BuildCrop Store" <${process.env.SMTP_EMAIL.trim()}>`,
-    to,
-    subject,
-    html,
-  });
+  const data = await response.json().catch(() => ({}));
 
-  console.log(`✅ Real OTP Email successfully sent to ${to}!`);
+  if (!response.ok) {
+    throw new Error(data.message || `Brevo API error (${response.status})`);
+  }
+
+  console.log(`✅ Brevo OTP Email sent to ${to}!`);
+  return data;
 };
+
+export default sendEmail;

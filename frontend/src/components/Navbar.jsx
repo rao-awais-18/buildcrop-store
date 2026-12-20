@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { ShoppingCart, Heart, Package, LayoutDashboard, LogOut, User, Sparkles } from "lucide-react";
 import { siteConfig } from "../config/siteConfig.js";
 import { useAuth } from "../context/AuthContext.jsx";
@@ -67,7 +67,7 @@ export default function Navbar() {
             {user ? (
               <>
                 <Link
-                  to="/orders"
+                  to="/my-orders"
                   className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-primary hover:bg-emerald-50/70 transition"
                 >
                   <Package className="w-4 h-4 text-slate-500" />
