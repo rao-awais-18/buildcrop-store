@@ -57,22 +57,22 @@ export default function Navbar() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-1.5 sm:gap-2.5">
-            <Link
+            <NavLink
               to="/"
-              className="hidden sm:inline-flex px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary hover:bg-emerald-50/70 transition"
+              end className={({ isActive }) => `hidden sm:inline-flex px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary hover:bg-emerald-50/70 transition ${isActive ? "bg-emerald-50 text-emerald-700 font-bold" : "text-slate-700 hover:bg-slate-100"}`}
             >
               Store
-            </Link>
+            </NavLink>
 
             {user ? (
               <>
-                <Link
+                <NavLink
                   to="/my-orders"
-                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-primary hover:bg-emerald-50/70 transition"
+                  className={({ isActive }) => `inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:text-primary hover:bg-emerald-50/70 transition ${isActive ? "bg-emerald-50 text-emerald-700 font-bold" : "text-slate-700 hover:bg-slate-100"}`}
                 >
                   <Package className="w-4 h-4 text-slate-500" />
                   <span className="hidden md:inline">Orders</span>
-                </Link>
+                </NavLink>
 
                 {isStaffOrAdmin && (
                   <Link

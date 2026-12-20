@@ -188,14 +188,14 @@ export default function HomePage() {
                   <span>{siteConfig.hero.ctaText}</span>
                   <ArrowRight className="w-4 h-4" />
                 </a>
-                {!user && (
+                {/* {!user && (
                   <Link
                     to="/register"
                     className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/8 hover:bg-white/14 font-semibold text-sm text-white border border-white/15 transition"
                   >
                     Create Wholesale Account
                   </Link>
-                )}
+                )} */}
               </div>
 
               {/* Metrics Strip */}
