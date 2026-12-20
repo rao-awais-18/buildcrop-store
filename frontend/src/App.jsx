@@ -1,4 +1,5 @@
-﻿import { useEffect } from "react";
+import ScrollToTop from "./components/ScrollToTop.jsx";
+import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { applyThemeVariables } from "./config/siteConfig.js";
 import { AuthProvider, useAuth } from "./context/AuthContext.jsx";
@@ -34,6 +35,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <AuthProvider>
         <CartProvider>
           <div className="min-h-screen flex flex-col">

@@ -46,10 +46,10 @@ export default function Navbar() {
               {siteConfig.brandName.charAt(0)}
             </div>
             <div>
-              <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 block leading-none">
+              <span className="font-display font-extrabold text-sm sm:text-lg tracking-tight text-slate-900 block leading-none whitespace-nowrap">
                 {siteConfig.brandName}
               </span>
-              <span className="text-[10px] sm:text-[11px] font-medium text-slate-500 block mt-0.5">
+              <span className="hidden sm:block text-[11px] font-medium text-slate-500 mt-0.5 truncate max-w-[200px]">
                 {siteConfig.tagline}
               </span>
             </div>
@@ -132,13 +132,13 @@ export default function Navbar() {
               <div className="flex items-center gap-2">
                 <Link
                   to="/login"
-                  className="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition"
+                  className="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-primary hover:bg-primary-dark text-white shadow-sm shadow-emerald-700/20 transition"
+                  className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold bg-primary hover:bg-primary-dark text-white shadow-sm shadow-emerald-700/20 transition whitespace-nowrap"
                 >
                   Get Started
                 </Link>
