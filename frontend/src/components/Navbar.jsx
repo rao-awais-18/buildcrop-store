@@ -1,4 +1,4 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate, useLocation } from "react-router-dom";
 import { ShoppingCart, Heart, Package, LayoutDashboard, LogOut, User, Sparkles } from "lucide-react";
 import { siteConfig } from "../config/siteConfig.js";
 import { useAuth } from "../context/AuthContext.jsx";
