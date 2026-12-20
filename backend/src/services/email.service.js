@@ -1,28 +1,38 @@
-import { Resend } from "resend";
-
-const resend = process.env.RESEND_API_KEY
-  ? new Resend(process.env.RESEND_API_KEY)
-  : null;
-
-const FROM_EMAIL = process.env.RESEND_FROM || "Hafiz-BuildCrop <onboarding@resend.dev>";
+const BREVO_API_URL = "https://api.brevo.com/v3/smtp/email";
 
 export const sendEmail = async ({ to, subject, html, text }) => {
-  if (!resend) {
-    console.warn(`[EMAIL FALLBACK] RESEND_API_KEY not set. To: ${to} | Subject: ${subject}`);
+  const apiKey = process.env.BREVO_API_KEY;
+  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+  const senderName = process.env.BREVO_SENDER_NAME || "Hafiz-BuildCrop";
+
+  if (!apiKey || !senderEmail) {
+    console.warn(`[EMAIL FALLBACK] BREVO_API_KEY or BREVO_SENDER_EMAIL missing. To: ${to} | Subject: ${subject}`);
     if (text) console.log(text);
     return { skipped: true };
   }
 
-  const { data, error } = await resend.emails.send({
-    from: FROM_EMAIL,
-    to: Array.isArray(to) ? to : [to],
-    subject,
-    html: html || `<p>${text || ""}</p>`,
-    ...(text ? { text } : {}),
+  const recipients = (Array.isArray(to) ? to : [to]).map((email) => ({ email }));
+
+  const response = await fetch(BREVO_API_URL, {
+    method: "POST",
+    headers: {
+      accept: "application/json",
+      "content-type": "application/json",
+      "api-key": apiKey,
+    },
+    body: JSON.stringify({
+      sender: { name: senderName, email: senderEmail },
+      to: recipients,
+      subject,
+      htmlContent: html || `<p>${text || ""}</p>`,
+      ...(text ? { textContent: text } : {}),
+    }),
   });
 
-  if (error) {
-    throw new Error(error.message || "Failed to send email via Resend");
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw new Error(data.message || `Brevo API error (${response.status})`);
   }
 
   return data;
