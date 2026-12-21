@@ -5,7 +5,7 @@ let isRedisReady = false;
 let initialized = false;
 
 const initRedis = () => {
-  if (initialized) return;
+  if (initialized && redisClient) return;
   initialized = true;
 
   const redisUrl = process.env.REDIS_URL;
@@ -17,19 +17,23 @@ const initRedis = () => {
       enableOfflineQueue: false,
       tls: redisUrl.startsWith("rediss://") ? { rejectUnauthorized: false } : undefined,
       retryStrategy(times) {
-        if (times > 3) return null;
-        return Math.min(times * 200, 1000);
+        // Keep retrying with backoff so transient drops recover automatically
+        return Math.min(times * 500, 5000);
       },
     });
 
     redisClient.on("connect", () => {
+      console.log("[REDIS] Upstash Redis Connecting...");
+    });
+
+    redisClient.on("ready", () => {
       isRedisReady = true;
-      console.log("[REDIS] Upstash Redis Cache Connected!");
+      console.log("[REDIS] Upstash Redis Cache Connected & Ready!");
     });
 
     redisClient.on("error", (err) => {
       isRedisReady = false;
-      console.warn("[REDIS WARN] Redis Warning:", err.message);
+      console.warn("[REDIS WARN]", err.message);
     });
 
     redisClient.on("close", () => {
@@ -42,7 +46,8 @@ const initRedis = () => {
 
 export const getRedisClient = () => {
   if (!initialized) initRedis();
-  return isRedisReady ? redisClient : null;
+  if (!redisClient) return null;
+  return isRedisReady || redisClient.status === "ready" ? redisClient : null;
 };
 
 export const ensureRedisInit = () => {
@@ -50,5 +55,7 @@ export const ensureRedisInit = () => {
   return redisClient;
 };
 
-export const isRedisConnected = () => isRedisReady;
+export const isRedisConnected = () =>
+  isRedisReady || redisClient?.status === "ready";
+
 export default getRedisClient;
